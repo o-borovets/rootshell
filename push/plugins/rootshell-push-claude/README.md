@@ -2,7 +2,7 @@
 
 Sends an end-to-end encrypted push notification to your paired rootshell
 devices when Claude Code finishes a turn or is waiting on you (permission
-prompts, idle, and questions via `AskUserQuestion`).
+prompts, input requests, and questions via `AskUserQuestion`).
 
 Hooks installed: `Stop`, `Notification`, and `PreToolUse` matched to
 `AskUserQuestion`. All run in the background and never block or answer on

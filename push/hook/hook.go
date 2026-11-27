@@ -211,9 +211,10 @@ func parseClaude(p *payload) (*Event, error) {
 		switch p.NotificationType {
 		case "permission_prompt", "elicitation_dialog", "elicitation_url_dialog", "agent_needs_input":
 			e.Status = "blocked"
-		case "idle_prompt", "agent_completed":
-			e.Status = "done"
 		default:
+			// idle_prompt repeats the Stop push a minute later, and
+			// agent_completed reports a background agent, not the main turn,
+			// so neither is a new completion.
 			return nil, ErrIgnore
 		}
 		e.Body = Summarize(p.Message, MaxBody)

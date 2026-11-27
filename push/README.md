@@ -142,7 +142,6 @@ Plugin bundles for both tools live in [plugins/](plugins/).
 |-------------|---------------------------------------------------|---------|
 | Claude Code | Stop                                              | done    |
 | Claude Code | Notification: permission, elicitation, needs input| blocked |
-| Claude Code | Notification: idle, agent completed               | done    |
 | Claude Code | PreToolUse: AskUserQuestion (first question text)| blocked |
 | Codex       | Stop (hooks) or legacy `notify` turn complete     | done    |
 | Pi          | `agent_settled`, final successful assistant response | done    |
@@ -156,7 +155,9 @@ Plugin bundles for both tools live in [plugins/](plugins/).
 | Hermes      | Human input request (questions and approval)       | blocked |
 
 Claude Code subagent stops, re-entrant stop hooks, other PreToolUse tools and other
-notification types are ignored. The hooks never answer or approve anything;
+notification types are ignored. The idle and agent-completed notifications are
+ignored too: idle repeats the Stop notification a minute later, and agent
+completed reports a background agent rather than the main turn. The hooks never answer or approve anything;
 they only report.
 
 Codex's `PermissionRequest` event occurs before automatic or user review has
